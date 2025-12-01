@@ -17,6 +17,7 @@ import {
   spotlightCards
 } from './data/shopContent';
 import { submitContact } from './services/contactService';
+import { submitOrder } from './services/orderService';
 
 const sectionOrder = ['hero', 'kvalita', 'nabidka', 'faq', 'kontakt'];
 
@@ -60,20 +61,38 @@ const BlueLotusShop = () => {
     const variant = product?.variants.find((item) => item.id === variantId);
     if (!product || !variant) return;
 
+    const id = `${productId}-${variantId}`;
     const line = {
-      id: `${productId}-${variantId}-${Date.now()}`,
+      id,
       name: product.name,
       variant: variant.label,
       price: variant.price
     };
 
-    setCart((prev) => [...prev, line]);
-    setCartOpen(true);
+    setCart((prev) => {
+      const existing = prev.find((item) => item.id === id);
+      if (existing) {
+        return prev.map((item) =>
+          item.id === id ? { ...item, quantity: (item.quantity || 1) + 1 } : item
+        );
+      }
+      return [...prev, { ...line, quantity: 1 }];
+    });
     setToast(`${product.name} (${variant.label}) přidán do košíku.`);
   };
 
   const removeFromCart = (id) => {
     setCart((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const updateQuantity = (id, delta) => {
+    setCart((prev) =>
+      prev
+        .map((item) =>
+          item.id === id ? { ...item, quantity: Math.max(0, (item.quantity || 1) + delta) } : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
   };
 
   const clearCart = () => {
@@ -93,12 +112,52 @@ const BlueLotusShop = () => {
     }
   };
 
-  const total = useMemo(() => cart.reduce((sum, item) => sum + item.price, 0), [cart]);
+  const handleOrderSubmit = async (orderData) => {
+    if (!cart.length) {
+      return { ok: false, message: 'Košík je prázdný.' };
+    }
+
+    const { delivery, payment, ...customer } = orderData;
+
+    const payload = {
+      customer,
+      delivery,
+      payment,
+      items: cart.map((item) => ({
+        name: item.name,
+        variant: item.variant,
+        quantity: item.quantity,
+        price: item.price,
+        lineTotal: item.price * item.quantity
+      })),
+      total
+    };
+
+    try {
+      const message = await submitOrder(payload);
+      setToast(message);
+      clearCart();
+      return { ok: true, message };
+    } catch (error) {
+      const message = error?.message || 'Objednávku se nepodařilo odeslat.';
+      setToast(message);
+      return { ok: false, message };
+    }
+  };
+
+  const total = useMemo(
+    () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [cart]
+  );
+  const cartCount = useMemo(
+    () => cart.reduce((sum, item) => sum + item.quantity, 0),
+    [cart]
+  );
 
   return (
     <div className="page-shell">
       <Header
-        cartCount={cart.length}
+        cartCount={cartCount}
         activeSection={activeSection}
         onNavigate={scrollToSection}
         onCartToggle={() => setCartOpen(true)}
@@ -129,6 +188,8 @@ const BlueLotusShop = () => {
         onClose={() => setCartOpen(false)}
         onRemove={removeFromCart}
         onClear={clearCart}
+        onQuantity={updateQuantity}
+        onOrderSubmit={handleOrderSubmit}
         total={total}
       />
 
