@@ -1,0 +1,38 @@
+<svg width="540" height="360" viewBox="0 0 540 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="540" height="360" rx="28" fill="#05060C"/>
+  <g filter="url(#a)">
+    <circle cx="180" cy="170" r="150" fill="#A855F7" fill-opacity="0.35"/>
+  </g>
+  <g filter="url(#b)">
+    <circle cx="360" cy="140" r="130" fill="#6366F1" fill-opacity="0.28"/>
+  </g>
+  <path d="M270 82C286 116 296 145 301 170C306 198 305 226 295 244C288 258 274 266 258 267C241 268 224 262 210 250C188 232 179 200 185 169C191 138 211 110 244 93C256 86 266 86 270 82Z" fill="url(#c)" stroke="rgba(168,85,247,0.45)" stroke-width="3"/>
+  <path d="M270 82C254 116 244 145 239 170C234 198 235 226 245 244C252 258 266 266 282 267C299 268 316 262 330 250C352 232 361 200 355 169C349 138 329 110 296 93C284 86 274 86 270 82Z" fill="url(#d)" stroke="rgba(99,102,241,0.45)" stroke-width="3"/>
+  <path d="M270 78L278 108C282 124 284 140 284 156C284 182 277 208 264 226C254 240 244 246 233 246C221 246 210 240 201 230C186 213 178 184 184 156C189 128 207 102 235 86C246 80 258 76 270 78Z" fill="url(#e)" fill-opacity="0.92"/>
+  <defs>
+    <filter id="a" x="-10" y="-20" width="380" height="380" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="30" result="blur"/>
+      <feFlood flood-opacity="0.35"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="b" x="160" y="-60" width="400" height="400" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="30" result="blur"/>
+      <feFlood flood-opacity="0.32"/>
+      <feComposite in2="blur" operator="in"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="c" x1="182" y1="76" x2="256" y2="278" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C084FC" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#241437" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="d" x1="358" y1="76" x2="284" y2="278" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C7CFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#170F2B" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="e" x1="188" y1="64" x2="264" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8B4FE"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+</svg>
